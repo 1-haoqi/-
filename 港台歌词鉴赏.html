@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>港台歌词鉴赏</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'SimSun', 'Times New Roman', serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: #000000;
+            color: #ffffff;
+            padding: 2rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+
+        .scattered-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 2rem;
+            justify-items: center;
+        }
+
+        .album-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .album-cover {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #333, #666);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        .album-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #000000;
+        }
+
+        .album-artist {
+            color: #333333;
+            margin-bottom: 0.25rem;
+        }
+
+        .album-year {
+            color: #666666;
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+        }
+
+        .lyric-page {
+            min-height: 100vh;
+            background: #ffffff;
+        }
+
+        .back-button {
+            background: transparent;
+            border: 1px solid #ffffff;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-family: inherit;
+            margin-right: 1rem;
+        }
+
+        .back-button:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+
+        .lyric-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .album-info {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            align-items: center;
+        }
+
+        .album-detail-cover {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .lyric-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .lyric-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+
+        .lyric-text {
+            background: #f5f5f5;
+            padding: 1rem;
+            border-radius: 4px;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight {
+            border-left: 4px solid #4A90E2;
+            padding-left: 1rem;
+            font-style: italic;
+            color: #4A90E2;
+            font-family: 'Times New Roman', serif;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        @media (max-width: 768px) {
+            .scattered-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 1rem;
+                padding: 1rem;
+            }
+            
+            .album-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+        }
+
+        /* 旋转效果 */
+        .album-card:nth-child(1) { transform: rotate(-3deg); }
+        .album-card:nth-child(2) { transform: rotate(2deg); }
+        .album-card:nth-child(3) { transform: rotate(-1deg); }
+        .album-card:nth-child(4) { transform: rotate(4deg); }
+        .album-card:nth-child(5) { transform: rotate(-2deg); }
+        .album-card:nth-child(6) { transform: rotate(1deg); }
+
+        .album-card:hover {
+            transform: rotate(0deg) translateY(-5px) scale(1.02) !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- 首页 -->
+    <div id="home-page">
+        <header class="header">
+            <div class="container">
+                <h1 class="title">港台歌词鉴赏</h1>
+                <p class="subtitle">品味伍佰、陈升等歌手的诗意歌词，感受文字之美</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="scattered-grid">
+                <!-- 专辑卡片将通过JavaScript动态生成 -->
+            </div>
+        </main>
+    </div>
+
+    <!-- 歌词页面 -->
+    <div id="lyric-page" class="hidden">
+        <header class="header">
+            <div class="container" style="display: flex; align-items: center;">
+                <button class="back-button" onclick="showHomePage()">← 返回专辑列表</button>
+                <div>
+                    <h1 id="album-detail-title" class="title" style="font-size: 2rem; margin-bottom: 0.5rem;"></h1>
+                    <p id="album-detail-info" class="subtitle"></p>
+                </div>
+            </div>
+        </header>
+
+        <div class="lyric-content">
+            <!-- 专辑信息和歌词将通过JavaScript动态生成 -->
+        </div>
+    </div>
+
+    <script>
+        // 专辑数据
+        const albumsData = {
+            albums: [
+                {
+                    id: 1,
+                    title: "爱情的尽头",
+                    artist: "伍佰",
+                    year: 1996,
+                    coverColor: "#000000",
+                    description: "伍佰最具代表性的摇滚专辑之一，充满力量与情感的歌词",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "挪威的森林",
+                            lyrics: [
+                                "让我将你心儿摘下",
+                                "试着将它慢慢溶化",
+                                "看我在你心中是否仍完美无瑕",
+                                "是否依然为我丝丝牵挂",
+                                "依然爱我无法自拔",
+                                "心中是否有我未曾到过的地方啊"
+                            ],
+                            highlight: "让我将你心儿摘下，试着将它慢慢溶化"
+                        },
+                        {
+                            id: 2,
+                            songName: "爱情的尽头",
+                            lyrics: [
+                                "早知结果如此何必当初曾相逢",
+                                "相逢之后何须再问分手的理由",
+                                "没有月的星空 是我心中的星空",
+                                "我依然在这里痴痴的等候"
+                            ],
+                            highlight: "早知结果如此何必当初曾相逢"
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "浪人情歌",
+                    artist: "伍佰",
+                    year: 1994,
+                    coverColor: "#333333",
+                    description: "伍佰首张个人专辑，奠定其摇滚诗人地位",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "浪人情歌",
+                            lyrics: [
+                                "不要再想你 不要再爱你",
+                                "让时间悄悄的飞逝 抹去我俩的回忆",
+                                "对于你的名字 从今不会再提起",
+                                "不再让悲伤 将我心占据"
+                            ],
+                            highlight: "不要再想你 不要再爱你"
+                        },
+                        {
+                            id: 2,
+                            songName: "牵挂",
+                            lyrics: [
+                                "牵挂著你是那颗我的心",
+                                "飘呀飘地在你面前捉摸不定",
+                                "牵挂著你是那份我的情",
+                                "吹呀吹到你的眼前我的心"
+                            ],
+                            highlight: "牵挂著你是那颗我的心"
+                        }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "恨情歌",
+                    artist: "陈升",
+                    year: 1994,
+                    coverColor: "#666666",
+                    description: "陈升充满诗意与哲理的代表作",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "把悲伤留给自己",
+                            lyrics: [
+                                "能不能让我陪着你走",
+                                "既然你说留不住你",
+                                "回去的路有些黑暗",
+                                "担心让你一个人走"
+                            ],
+                            highlight: "能不能让我陪着你走"
+                        },
+                        {
+                            id: 2,
+                            songName: "恨情歌",
+                            lyrics: [
+                                "恨情歌 恨情歌",
+                                "恨情歌让我变得如此脆弱",
+                                "恨情歌 恨情歌",
+                                "恨情歌让我变得如此寂寞"
+                            ],
+                            highlight: "恨情歌让我变得如此脆弱"
+                        }
+                    ]
+                },
+                {
+                    id: 4,
+                    title: "私奔",
+                    artist: "陈升",
+                    year: 1991,
+                    coverColor: "#444444",
+                    description: "陈升充满浪漫与叛逆精神的专辑",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "私奔到月球",
+                            lyrics: [
+                                "私奔到月球",
+                                "那里没有忧愁",
+                                "只有你和我",
+                                "在月光下相拥"
+                            ],
+                            highlight: "私奔到月球，那里没有忧愁"
+                        },
+                        {
+                            id: 2,
+                            songName: "北京一夜",
+                            lyrics: [
+                                "One night in Beijing",
+                                "我留下许多情",
+                                "不管你爱与不爱",
+                                "都是历史的尘埃"
+                            ],
+                            highlight: "One night in Beijing，我留下许多情"
+                        }
+                    ]
+                },
+                {
+                    id: 5,
+                    title: "爱如潮水",
+                    artist: "张信哲",
+                    year: 1993,
+                    coverColor: "#555555",
+                    description: "张信哲情歌经典，温柔细腻的情感表达",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "爱如潮水",
+                            lyrics: [
+                                "不问你为何流眼泪",
+                                "不在乎你心里还有谁",
+                                "且让我给你安慰",
+                                "不论结局是喜是悲"
+                            ],
+                            highlight: "不问你为何流眼泪"
+                        },
+                        {
+                            id: 2,
+                            songName: "过火",
+                            lyrics: [
+                                "是否对你承诺了太多",
+                                "还是我原本给的就不够",
+                                "你始终有千万种理由",
+                                "我一直都跟随你的感受"
+                            ],
+                            highlight: "是否对你承诺了太多"
+                        }
+                    ]
+                },
+                {
+                    id: 6,
+                    title: "吻别",
+                    artist: "张学友",
+                    year: 1993,
+                    coverColor: "#222222",
+                    description: "华语乐坛经典之作，情感真挚动人",
+                    lyrics: [
+                        {
+                            id: 1,
+                            songName: "吻别",
+                            lyrics: [
+                                "前尘往事成云烟",
+                                "消散在彼此眼前",
+                                "就连说过了再见",
+                                "也看不见你有些哀怨"
+                            ],
+                            highlight: "前尘往事成云烟"
+                        },
+                        {
+                            id: 2,
+                            songName: "情网",
+                            lyrics: [
+                                "请你再为我点上一盏烛光",
+                                "因为我早已迷失了方向",
+                                "我掩饰不住的慌张",
+                                "在迫不及待地张望"
+                            ],
+                            highlight: "请你再为我点上一盏烛光"
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // 页面切换函数
+        function showHomePage() {
+            document.getElementById('home-page').classList.remove('hidden');
+            document.getElementById('lyric-page').classList.add('hidden');
+        }
+
+        function showLyricPage(albumId) {
+            document.getElementById('home-page').classList.add('hidden');
+            document.getElementById('lyric-page').classList.remove('hidden');
+            
+            const album = albumsData.albums.find(a => a.id === albumId);
+            if (album) {
+                // 更新页面标题
+                document.getElementById('album-detail-title').textContent = album.title;
+                document.getElementById('album-detail-info').textContent = `${album.artist} · ${album.year}`;
+                
+                // 更新内容区域
+                const content = document.querySelector('.lyric-content');
+                content.innerHTML = `
+                    <div class="album-info">
+                        <div class="album-detail-cover" style="background: ${album.coverColor}; color: white; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;">
+                            ${album.title}
+                        </div>
+                        <div>
+                            <h2 style="font-size: 2rem; margin-bottom: 1rem;">${album.title}</h2>
+                            <p style="font-size: 1.1rem; line-height: 1.6;">${album.description}</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e0e0e0; padding-bottom: 0.5rem;">精选歌词</h3>
+                        ${album.lyrics.map((lyric, index) => `
+                            <div class="lyric-card fade-in" style="animation-delay: ${index * 0.1}s">
+                                <h4 class="lyric-title">${lyric.songName}</h4>
+                                <div class="lyric-text">
+                                    ${lyric.lyrics.join('<br>')}
+                                </div>
+                                <div class="highlight">
+                                    ${lyric.highlight}
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            const grid = document.querySelector('.scattered-grid');
+            
+            albumsData.albums.forEach(album => {
+                const albumCard = document.createElement('div');
+                albumCard.className = 'album-card fade-in';
+                albumCard.onclick = () => showLyricPage(album.id);
+                
+                albumCard.innerHTML = `
+                    <div class="album-cover" style="background: ${album.coverColor}">
+                        ${album.title}
+                    </div>
+                    <h3 class="album-title">${album.title}</h3>
+                    <p class="album-artist">${album.artist}</p>
+                    <p class="album-year">${album.year}</p>
+                `;
+                
+                grid.appendChild(albumCard);
+            });
+        });
+    </script>
+</body>
+</html>
